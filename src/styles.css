@@ -1,0 +1,210 @@
+@import "tailwindcss" source(none);
+@import "tw-animate-css";
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap");
+@source "../src";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-modern: "Poppins", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-elegant: "Playfair Display", "Fraunces", ui-serif, Georgia, serif;
+  --font-royal: "Cinzel", "Times New Roman", serif;
+  --font-classic: "Cormorant Garamond", "Fraunces", ui-serif, Georgia, serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-maroon: var(--maroon);
+  --color-cream: var(--cream);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --gradient-hero: linear-gradient(135deg, var(--cream) 0%, #f8ecd2 100%);
+  --gradient-primary: linear-gradient(135deg, var(--primary) 0%, #6b1f24 100%);
+  --gradient-gold: linear-gradient(135deg, #d8b654 0%, #b98a2f 100%);
+
+  --shadow-soft: 0 1px 2px rgba(58, 42, 37, 0.04), 0 4px 16px rgba(58, 42, 37, 0.06);
+  --shadow-elevated: 0 4px 12px rgba(58, 42, 37, 0.08), 0 16px 48px rgba(58, 42, 37, 0.1);
+  --shadow-gold: 0 8px 32px rgba(185, 138, 47, 0.25);
+}
+
+:root {
+  --radius: 0.625rem;
+
+  /* Premium Indian palette: ivory, deep maroon, antique gold */
+  --background: #fdf9f0;
+  --foreground: #3a2a25;
+
+  --cream: #f8efe1;
+  --maroon: #6b1f24;
+  --gold: #c9a23a;
+  --gold-foreground: #3a2a25;
+
+  --card: #ffffff;
+  --card-foreground: #3a2a25;
+  --popover: #ffffff;
+  --popover-foreground: #3a2a25;
+
+  --primary: #7a1f2b; /* deep maroon */
+  --primary-foreground: #fffaf2;
+
+  --secondary: #f4e7d4;
+  --secondary-foreground: #6b1f24;
+
+  --muted: #f6efe3;
+  --muted-foreground: #7f6a5d;
+
+  --accent: #c9a23a; /* gold */
+  --accent-foreground: #3a2a25;
+
+  --destructive: #d13b3b;
+  --destructive-foreground: #fffaf2;
+
+  --border: #e7d8c2;
+  --input: #eadfcd;
+  --ring: #7a1f2b;
+
+  --chart-1: #7a1f2b;
+  --chart-2: #c9a23a;
+  --chart-3: #9a5f3f;
+  --chart-4: #c98f3d;
+  --chart-5: #6e4b3b;
+
+  --sidebar: #f8efe1;
+  --sidebar-foreground: #3a2a25;
+  --sidebar-primary: #7a1f2b;
+  --sidebar-primary-foreground: #fffaf2;
+  --sidebar-accent: #f4e7d4;
+  --sidebar-accent-foreground: #6b1f24;
+  --sidebar-border: #e7d8c2;
+  --sidebar-ring: #7a1f2b;
+}
+
+.dark {
+  --background: #2c2421;
+  --foreground: #f6eee2;
+  --cream: #3a312d;
+  --maroon: #a43a4a;
+  --gold: #d8b654;
+  --card: #342b27;
+  --card-foreground: #f6eee2;
+  --popover: #342b27;
+  --popover-foreground: #f6eee2;
+  --primary: #d8b654;
+  --primary-foreground: #2c2421;
+  --secondary: #463a35;
+  --secondary-foreground: #f6eee2;
+  --muted: #413733;
+  --muted-foreground: #c4b6a0;
+  --accent: #a43a4a;
+  --accent-foreground: #f6eee2;
+  --destructive: #e35a52;
+  --destructive-foreground: #fffaf2;
+  --border: rgba(255, 255, 255, 0.12);
+  --input: rgba(255, 255, 255, 0.15);
+  --ring: #d8b654;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+  }
+
+  .font-modern {
+    font-family: var(--font-modern);
+  }
+
+  .font-elegant {
+    font-family: var(--font-elegant);
+  }
+
+  .font-royal {
+    font-family: var(--font-royal);
+    letter-spacing: 0.02em;
+  }
+
+  .font-classic {
+    font-family: var(--font-classic);
+  }
+}
+
+/* Decorative paisley/mandala border */
+.ornament-border {
+  background-image:
+    radial-gradient(circle at 0 50%, var(--gold) 1px, transparent 1px),
+    radial-gradient(circle at 100% 50%, var(--gold) 1px, transparent 1px);
+  background-size: 12px 12px;
+  background-repeat: repeat-x;
+  background-position: top, bottom;
+}
+
+.divider-ornament {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--gold);
+}
+.divider-ornament::before,
+.divider-ornament::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* A4 page sizing for templates */
+.biodata-page {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  background: #fff;
+  color: #1a1a1a;
+  position: relative;
+  overflow: hidden;
+}
+
+@media print {
+  .biodata-page {
+    margin: 0;
+    box-shadow: none;
+  }
+}
